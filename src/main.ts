@@ -143,7 +143,10 @@ function soundLevels(){
   sound.levels(settings.general,settings.ambient,settings.effects,settings.music,settings.voices);
 }
 function speak(name:string){
-  if(voiced.has(name))sound.speak(name);
+  if(!voiced.has(name))return;
+  sound.start();
+  soundLevels();
+  sound.speak(name);
 }
 function play(lock=true){
   mode='play';menu.hidden=true;overlay.hidden=true;hud.hidden=false;menuArt.hidden=true;
