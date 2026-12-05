@@ -1,0 +1,31 @@
+{
+  "name": "fester",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "playwright test",
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "pages:legacy": "npm run build && node scripts/sync-pages.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lucaskraa/Fester-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/lucaskraa/Fester-/issues"
+  },
+  "homepage": "https://github.com/lucaskraa/Fester-#readme",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

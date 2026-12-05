@@ -1,0 +1,36 @@
+:root{color-scheme:dark;font-family:system-ui,sans-serif;color:#e3e0cd;background:#141d17;font-synthesis:none}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden}
+canvas,#stage,#vignette{position:fixed;inset:0;width:100%;height:100%}
+#vignette{pointer-events:none;background:radial-gradient(ellipse at 55% 48%,transparent 36%,#0307059c 100%);box-shadow:inset 0 0 160px 30px #05090662}
+[hidden]{display:none!important}
+.panel{position:fixed;left:clamp(24px,8vw,144px);top:50%;transform:translateY(-50%);max-width:min(620px,calc(100vw - 48px));text-shadow:0 2px 20px #000}
+#menu{z-index:1}
+#menu::before{content:"";position:fixed;z-index:-1;inset:-65vh -20vw;background:linear-gradient(90deg,#050c08f2 0%,#060d0799 40%,transparent 85%);pointer-events:none}
+.place,.tagline,.edition,#compass,#tools{letter-spacing:.22em;text-transform:uppercase;font-size:.73rem}
+.place,.edition{color:#b7bea6}
+h1,h2{font-family:Georgia,serif;font-weight:normal}
+h1{margin:0;font-size:clamp(4.25rem,13vw,11rem);line-height:.97;letter-spacing:-.095em;color:#e4ddc0;text-shadow:0 2px #72694e,2px 8px 45px #070901}
+.tagline{color:#e5c693;margin:1.1rem 0 2.6rem;font-size:clamp(.7rem,2vw,1rem)}
+.edition{margin-top:2rem}
+nav{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem}
+button{color:#e7e3cf;font:inherit;text-align:left;background:#10191280;border:1px solid #bab48a44;padding:.58rem 1rem;cursor:pointer;min-width:12rem}
+button:hover,button:focus-visible{border-color:#e4c490;background:#383321;outline:none}
+.sheet{background:#111b15f2;padding:clamp(1rem,4vw,2.2rem);width:min(560px,100%);border:1px solid #c5b88755;max-height:90vh;overflow:auto;box-shadow:0 15px 65px #0009}
+h2{color:#e6cf9c;font-size:2rem;margin:0 0 1rem}
+.sheet p{line-height:1.6;margin:0 0 1rem}
+.sheet label{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:.6rem 0}
+.sheet nav{margin-top:1rem}
+input{accent-color:#c7ad77;max-width:45%}
+#hud{pointer-events:none;position:fixed;inset:0;text-shadow:0 2px 6px #000,0 0 10px #000}
+#objective{position:absolute;top:4%;left:4%;max-width:45%;font-size:.9rem}
+#compass{position:absolute;top:4%;right:4%}
+#reticle{position:absolute;left:50%;top:50%;width:5px;height:5px;background:#f4ecc8;border-radius:50%;opacity:.72}
+#prompt,#subtitle,#tools{position:absolute;left:50%;transform:translateX(-50%);text-align:center;width:min(90%,720px)}
+#prompt{top:55%;color:#f6d59d}
+#subtitle{bottom:12%;font-size:1.05rem}
+#tools{bottom:3%;opacity:.8;letter-spacing:.08em}
+@media(max-height:520px){.edition{display:none}.tagline{margin:.5rem 0 1rem}h1{font-size:4rem}}
+#menu-art{position:absolute;inset:-2%;background:#152620 url('/art/igarape.webp') center 52%/cover no-repeat;animation:current 23s ease-in-out infinite alternate}
+@keyframes current{from{transform:scale(1)}to{transform:scale(1.045) translateX(-.65%)}}
+@media(prefers-reduced-motion:reduce){#menu-art{animation:none}}
