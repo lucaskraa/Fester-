@@ -80,11 +80,11 @@ function unload(){
   geometries.forEach(g=>g.dispose());
   materials.forEach(m=>m.dispose());
 }
-function load(index:number,objective:number,isMenu=false){
+function load(index:number,objective:number){
   unload();
   chapterIndex=index;objectiveIndex=objective;chapter=chapters[index];
-  world=makeWorld(scene,isMenu?{...chapters[1],night:true}:chapter,index);
-  pulka=chapter.threat===undefined||isMenu?undefined:new Pulka(world.obstacles,index!==2);
+  world=makeWorld(scene,chapter,index);
+  pulka=chapter.threat===undefined?undefined:new Pulka(world.obstacles,index!==2);
   if(pulka)world.world.add(pulka.root);
   elapsed=0;foot=0;nextAmbient=2;nextThreat=0;nextRadio=0;lureTime=-Infinity;
   playbook=chapter.objectives.slice(0,objective).map(o=>o.line);
@@ -94,15 +94,11 @@ function load(index:number,objective:number,isMenu=false){
   const next=chapter.objectives[objective]?.at;
   const [sx,sz]=spawn??[0,0];
   player.reset(sx,sz,next?Math.atan2(sx-next[0],sz-next[1]):0);
-  player.locked=index===4&&objective===0&&!isMenu;
+  player.locked=index===4&&objective===0;
   player.light=chapter.night&&!(index===4&&objective<2);
-  get('objective').textContent=isMenu?'':chapter.objectives[objective]?.title??'';
+  get('objective').textContent=chapter.objectives[objective]?.title??'';
   get('prompt').textContent='';
-  if(!isMenu)subtitle(chapter.entry,6);
-  if(isMenu){
-    scene.background=new T.Color(0x344642);
-    scene.fog=new T.FogExp2(0x344642,.065);
-  }
+  subtitle(chapter.entry,6);
 }
 
 function subtitle(line:string,duration=5){
@@ -141,7 +137,7 @@ function backToMenu(){
   mode='menu';overlay.hidden=true;hud.hidden=true;menu.hidden=false;
   get('continue').hidden=!checkpoint();
   torch.visible=false;
-  load(0,0,true);
+  menuArt.hidden=false;
 }
 function soundLevels(){
   sound.levels(settings.general,settings.ambient,settings.effects,settings.music,settings.voices);
@@ -150,7 +146,7 @@ function speak(name:string){
   if(voiced.has(name))sound.speak(name);
 }
 function play(lock=true){
-  mode='play';menu.hidden=true;overlay.hidden=true;hud.hidden=false;
+  mode='play';menu.hidden=true;overlay.hidden=true;hud.hidden=false;menuArt.hidden=true;
   activeRun=true;sound.start();soundLevels();
   if(lock)requestPointer();
 }
@@ -380,13 +376,9 @@ function update(dt:number){
 
 backToMenu();
 renderer.setAnimationLoop(time=>{
-  const dt=Math.max(0,Math.min(.045,(time-last)/1000));last=time;
-  if(mode==='play')update(dt);
-  menuArt.hidden=mode!=='menu';
-  if(mode==='menu'){
-    const phase=performance.now()*.00016;
-    camera.position.set(3.4+Math.sin(phase)*1.1,1.8,.7);
-    camera.lookAt(2.5,1.47,-25);
-  }
+  const dt=Math.max(0,Math.min(.045,(time-last)/1000));
+  last=time;
+  if(mode!=='play')return;
+  update(dt);
   renderer.render(scene,camera);
 });

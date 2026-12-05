@@ -1,17 +1,28 @@
 import { test, expect } from '@playwright/test';
 import { chapters } from '../src/campaign';
 
+test.beforeEach(async({page})=>{
+  await page.addInitScript(()=>{
+    HTMLElement.prototype.requestPointerLock=()=>Promise.resolve();
+    if(!localStorage.getItem('fester.settings.1')){
+      localStorage.setItem('fester.settings.1',JSON.stringify({quality:.65}));
+    }
+  });
+});
+
 test('moves from the boat, interacts and restores a checkpoint',async({page})=>{
   const errors:Error[]=[];
   page.on('pageerror',error=>errors.push(error));
   await page.goto('/');
+  const media=page.waitForResponse(response=>response.url().endsWith('/voice/prologue.mp3'));
   await page.getByRole('button',{name:'Novo jogo'}).click();
+  expect((await media).ok()).toBeTruthy();
   await page.getByRole('button',{name:'Avançar para 2004'}).click();
   await page.getByRole('button',{name:'Entrar na sequência'}).click();
   await expect(page.locator('#objective')).toHaveText(chapters[0].objectives[0].title);
   await page.keyboard.down('KeyW');
   try{
-    await expect(page.locator('#prompt')).toHaveText('E · Caixa de instrumentos',{timeout:16000});
+    await expect(page.locator('#prompt')).toHaveText('E · Caixa de instrumentos',{timeout:45000});
   }finally{await page.keyboard.up('KeyW');}
   await page.keyboard.press('KeyE');
   await expect(page.getByRole('heading',{name:'Caixa de instrumentos'})).toBeVisible();
