@@ -1,10 +1,10 @@
 import { chapters } from './campaign';
 
 export interface Settings {
-  general:number; ambient:number; effects:number; music:number;
+  general:number; ambient:number; effects:number; music:number; voices:number;
   sensitivity:number; fov:number; quality:number; subtitles:boolean; motion:number; flashes:boolean;
 }
-export const defaults:Settings={general:.78,ambient:.68,effects:.84,music:.52,sensitivity:1,fov:68,quality:1,subtitles:true,motion:.65,flashes:false};
+export const defaults:Settings={general:.78,ambient:.68,effects:.84,music:.52,voices:.86,sensitivity:1,fov:68,quality:1,subtitles:true,motion:.65,flashes:false};
 export type Checkpoint = {chapter:number; objective:number};
 function read(key:string):unknown{
   try{return JSON.parse(localStorage.getItem(key)??'null')}catch{return null}

@@ -6,6 +6,8 @@ export class Sound {
   private ambient?:GainNode;
   private effects?:GainNode;
   private music?:GainNode;
+  private voice?:GainNode;
+  private dialogue?:HTMLAudioElement;
   private reverb?:ConvolverNode;
   private level=1;
   private room=.12;
@@ -18,13 +20,14 @@ export class Sound {
     this.ambient=context.createGain();
     this.effects=context.createGain();
     this.music=context.createGain();
+    this.voice=context.createGain();
     const reverb=context.createConvolver();
     this.reverb=reverb;
     const wet=context.createGain();
     wet.gain.value=.23;
     reverb.connect(wet).connect(this.master);
     this.master.connect(context.destination);
-    for(const bus of [this.ambient,this.effects,this.music]) bus.connect(this.master);
+    for(const bus of [this.ambient,this.effects,this.music,this.voice]) bus.connect(this.master);
     const impulse=context.createBuffer(2,Math.floor(context.sampleRate*1.4),context.sampleRate);
     for(let ch=0;ch<2;ch++){
       const response=impulse.getChannelData(ch);
@@ -47,7 +50,7 @@ export class Sound {
     void context.resume().catch(()=>{});
   }
 
-  levels(master:number,ambient:number,effects:number,music:number){
+  levels(master:number,ambient:number,effects:number,music:number,voices:number){
     if(!this.context)return;
     this.level=master;
     const now=this.context.currentTime;
@@ -55,6 +58,22 @@ export class Sound {
     this.ambient!.gain.setTargetAtTime(ambient,now,.08);
     this.effects!.gain.setTargetAtTime(effects,now,.08);
     this.music!.gain.setTargetAtTime(music,now,.08);
+    this.voice!.gain.setTargetAtTime(voices,now,.08);
+  }
+
+  speak(name:string){
+    const context=this.context;
+    if(!context)return;
+    if(!this.dialogue){
+      this.dialogue=new Audio();
+      context.createMediaElementSource(this.dialogue).connect(this.voice!);
+    }
+    this.dialogue.src=import.meta.env.BASE_URL+'voice/'+name+'.mp3';
+    void this.dialogue.play().catch(()=>{});
+  }
+
+  stopVoice(){
+    this.dialogue?.pause();
   }
 
   space(position:Vector3,direction:Vector3,indoors:boolean){

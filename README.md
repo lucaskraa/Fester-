@@ -8,7 +8,7 @@ Jogo de terror folclórico em primeira pessoa, ambientado em uma região fictíc
 
 O percurso jogável inclui o prólogo em texto, os seis dias, escolhas de investigação, o sacrifício de Miguel, o relatório de Joana e créditos. A progressão usa checkpoints locais por objetivo. Floresta, porto, posto e caverna são cenários em Three.js. A Pulka tem malha procedural baseada na referência do criador e navegação por obstáculos. Ela patrulha, investiga som, persegue, recua e reage à luz e às distrações. O áudio usa síntese local, posicionamento espacial, distância e reverberação.
 
-A edição usa uma narrativa condensada com diálogos escritos. A dublagem em PT-BR, a interpretação facial, a animação esquelética com IK, os modelos GLB finais e as interações e cenários detalhados necessários para uma campanha de 2–3 horas seguem pendentes. As versões de Pulka e Joana são modelos de desenvolvimento. A movimentação inclui inclinação, agachamento e corrida. Natação, escalada, rastejo completo e manipulação física com as mãos estão pendentes.
+A edição usa uma narrativa condensada e dublagem parcial em PT-BR. A dublagem restante, a interpretação facial, a animação esquelética com IK, os modelos GLB finais e as interações e cenários detalhados necessários para uma campanha de 2–3 horas seguem pendentes. As versões de Pulka e Joana são modelos de desenvolvimento. A movimentação inclui inclinação, agachamento e corrida. Natação, escalada, rastejo completo e manipulação física com as mãos estão pendentes.
 
 ## Controles
 
@@ -42,6 +42,8 @@ A configuração atual do GitHub Pages serve a raiz da branch `main`. `npm run p
 
 ## Recursos
 
+- [Estudo de volume de Pulka](docs/pulka-estudo.webp), com vistas frontal, lateral e posterior do modelo de desenvolvimento.
+- [Dublagem em PT-BR](docs/dublagem.md), com falas, vozes e origem dos arquivos.
 - Conceito, texto-base e referência anatômica de Pulka fornecidos por lucaskraa. A imagem anatômica orientou a malha e não é carregada durante o jogo.
 - Ilustração do menu gerada para o projeto com OpenAI ImageGen. Terreno, vegetação, malhas, materiais e áudio ambiente são gerados pelo código do projeto.
 - Código do repositório sob a licença MIT existente. Three.js, Vite, TypeScript e Playwright mantêm as licenças de suas respectivas distribuições.

@@ -2,6 +2,7 @@ import * as T from 'three';
 import './style.css';
 import { chapters, type Chapter } from './campaign';
 import { Sound } from './audio';
+import { voiced } from './voice';
 import { Player } from './player';
 import { Pulka } from './pulka';
 import { canOccupy, clearPath, makeWorld } from './world';
@@ -135,6 +136,7 @@ function showPanel(title:string){
 }
 function backToMenu(){
   hidePointer();
+  sound.stopVoice();
   activeRun=false;ending=false;
   mode='menu';overlay.hidden=true;hud.hidden=true;menu.hidden=false;
   get('continue').hidden=!checkpoint();
@@ -142,7 +144,10 @@ function backToMenu(){
   load(0,0,true);
 }
 function soundLevels(){
-  sound.levels(settings.general,settings.ambient,settings.effects,settings.music);
+  sound.levels(settings.general,settings.ambient,settings.effects,settings.music,settings.voices);
+}
+function speak(name:string){
+  if(voiced.has(name))sound.speak(name);
 }
 function play(lock=true){
   mode='play';menu.hidden=true;overlay.hidden=true;hud.hidden=false;
@@ -161,16 +166,18 @@ function requestPointer(){
 function brief(index:number){
   if(index>=chapters.length){epilogue();return;}
   const item=chapters[index];
+  sound.stopVoice();
   showPanel(item.name);
   paragraph(item.setting);
   paragraph(item.entry);
-  button('Entrar na sequência',()=>{load(index,0);saveCheckpoint(index,0);play();});
+  button('Entrar na sequência',()=>{load(index,0);saveCheckpoint(index,0);play();speak('c'+index);});
 }
 function prologue(){
   activeRun=false;ending=false;
   sound.start();soundLevels();
   sound.cue('rain');sound.cue('radio');
   showPanel('Prólogo · A última gravação');
+  speak('prologue');
   paragraph('Fita de campo, 1978. Chove no acampamento. A equipe discute o que viu na abertura.');
   paragraph('Técnico · Desliga o rádio. A voz está vindo de dentro da terra.');
   paragraph('Voz no rádio · De dentro da terra.');
@@ -178,16 +185,18 @@ function prologue(){
   button('Voltar ao menu',backToMenu);
 }
 function credits(){
+  sound.stopVoice();
   showPanel('Créditos');
   paragraph('FESTER — A terra que apodrece');
   paragraph('Conceito, universo e referência visual de Pulka · lucaskraa');
   paragraph('Implementação de desenvolvimento · Codex');
-  paragraph('Ambientes, malhas e áudio procedural criados para esta edição. Diálogos apresentados em texto.');
+  paragraph('Ambientes, malhas e áudio procedural criados para esta edição. Dublagem de desenvolvimento com vozes sintéticas em português brasileiro.');
   button('Voltar ao menu',backToMenu);
 }
 function epilogue(){
   ending=true;saveCheckpoint(chapters.length,0);
   showPanel('Epílogo · O relatório');
+  speak('epilogue');
   paragraph('Semanas depois, Joana entrega as fitas recuperadas e denuncia a alteração dos limites do território. Miguel e Pulka morreram no colapso. A passagem permanece soterrada.');
   paragraph('Última gravação de Miguel · O papel só serve se alguém puder conferir o que está escrito.');
   paragraph('No acampamento abandonado, a chuva apaga as marcas da equipe.');
@@ -201,6 +210,7 @@ function resumeCheckpoint(){
   load(save.chapter,save.objective);play();
 }
 function pause(caught=false){
+  sound.stopVoice();
   showPanel(caught?'Pulka encontrou você':'Pausa');
   if(caught)paragraph('O último registro de campo foi preservado.');
   if(!caught)button('Voltar ao jogo',()=>play());
@@ -211,7 +221,7 @@ function pause(caught=false){
 function options(back:()=>void){
   showPanel('Configurações');
   const ranges:[keyof Settings,string,number,number,number][]=[
-    ['general','Volume geral',0,1,.05],['music','Música',0,1,.05],['ambient','Ambiente',0,1,.05],
+    ['general','Volume geral',0,1,.05],['music','Música',0,1,.05],['voices','Vozes',0,1,.05],['ambient','Ambiente',0,1,.05],
     ['effects','Efeitos sonoros',0,1,.05],['sensitivity','Sensibilidade do mouse',.35,2,.05],
     ['fov','Campo de visão',55,96,1],['quality','Qualidade gráfica',.65,1.5,.05],['motion','Movimentos de câmera',0,1,.05],
   ];
@@ -256,6 +266,7 @@ function completeObjective(){
   if(chapterIndex===5&&current.prop==='radio')pulka?.lure(world.targets[objectiveIndex].position);
   playbook.push(current.line);
   showPanel(current.name);
+  speak('o'+chapterIndex+'-'+objectiveIndex);
   paragraph(current.line);
   objectiveIndex++;
   const next=chapter.objectives[objectiveIndex];

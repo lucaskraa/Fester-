@@ -89,12 +89,22 @@ export function makePulka() {
   body.add(tail);
   const tailMesh = organic([[-.66,1.78,.014,.028],[-.65,1.49,.046,.16],[-.61,1.2,.085,.24],[-.49,.82,.13,.32],[-.26,.37,.16,.33],[0,0,.16,.21]],skin);
   tail.add(tailMesh);
-  for(let i=0;i<12;i++){
-    const spine = new T.Mesh(new T.ConeGeometry(.085-i*.004,.2-i*.008,4),scale);
-    spine.position.set(Math.sin(i*3)*.065,1.82-i*.092,-.2+i*.115);
-    spine.rotation.x=.5;
+  const dorsal = [
+    [1.78,-.19],[1.74,-.04],[1.62,.13],[1.46,.25],[1.31,.29],[1.15,.34],[1.0,.36],[.86,.33],
+  ];
+  dorsal.forEach(([y,z],i)=>{
+    const spine = new T.Mesh(new T.ConeGeometry(.083-i*.004,.14+i%3*.034,5),scale);
+    spine.position.set(Math.sin(i*3)*.061,y,z);
+    spine.rotation.x=.65+i*.11;
     body.add(spine);
-  }
+  });
+  const tailRidge = [[-.11,.18],[-.23,.42],[-.38,.66],[-.49,.93],[-.55,1.2],[-.61,1.45]];
+  tailRidge.forEach(([y,z],i)=>{
+    const spine = new T.Mesh(new T.ConeGeometry(.066-i*.006,.135-i*.015,5),scale);
+    spine.position.set(Math.cos(i*4)*.032,y,z);
+    spine.rotation.x=.46;
+    tail.add(spine);
+  });
   for(let i=0;i<44;i++){
     const scute = new T.Mesh(new T.IcosahedronGeometry(.055,0),scale);
     const a=i*2.4, y=.84+(i%17)*.047;
